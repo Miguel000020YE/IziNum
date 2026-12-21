@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import BrandIcon from "@/components/BrandIcon";
 import Link from "next/link";
 import { fcfa, useMe } from "@/components/dash/DashContext";
 import { useOrders } from "@/components/dash/useOrders";
@@ -43,7 +44,7 @@ export default function Numeros() {
               <button key={s.code} onClick={() => setService(s.code)}
                 className={`rounded-xl border p-3 text-left transition ${service === s.code ? "border-brand bg-brand-light" : "border-slate-200 bg-white hover:border-brand/40"}`}
                 style={service === s.code ? { boxShadow: "0 10px 26px -10px rgba(37,99,255,.7)" } : undefined}>
-                <div className="text-xl">{s.emoji}</div>
+                <BrandIcon code={s.code} size={30} />
                 <div className="text-sm font-bold">{s.name}</div>
                 <div className="text-xs text-brand">{s.price} FCFA</div>
               </button>

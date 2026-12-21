@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandIcon from "@/components/BrandIcon";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Tilt from "@/components/Tilt";
@@ -66,7 +67,7 @@ export default function Home() {
                   <div className="flex h-full flex-col gap-3 rounded-[1.8rem] bg-gradient-to-b from-brand-light to-white p-4 pt-10">
                     <div className="text-xs font-semibold text-slate-500">Nouveau numéro</div>
                     <div className="rounded-xl bg-white p-3 shadow">
-                      <div className="text-[11px] text-slate-500">💬 WhatsApp · 🇺🇸</div>
+                      <div className="flex items-center gap-1.5 text-[11px] text-slate-500"><BrandIcon code="whatsapp" size={16} /> WhatsApp · 🇺🇸</div>
                       <div className="font-mono text-sm font-bold">+1 555 482 9136</div>
                     </div>
                     <div className="animate-pop rounded-xl p-3 text-white" style={{ background: "linear-gradient(135deg,#3b82ff,#1747d6)", animationDelay: "1s" }}>
@@ -78,9 +79,9 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="absolute -left-2 top-16 animate-float-slow rounded-2xl bg-white px-4 py-3 text-sm font-semibold shadow-xl" style={{ boxShadow: "0 20px 40px -12px rgba(37,99,255,.45)" }}>📸 Instagram</div>
-              <div className="absolute -right-2 top-40 animate-float rounded-2xl bg-white px-4 py-3 text-sm font-semibold" style={{ boxShadow: "0 20px 40px -12px rgba(37,99,255,.45)" }}>✈️ Telegram</div>
-              <div className="absolute bottom-24 left-0 animate-float rounded-2xl bg-white px-4 py-3 text-sm font-semibold" style={{ boxShadow: "0 20px 40px -12px rgba(37,99,255,.45)", animationDelay: "-3s" }}>🎵 TikTok</div>
+              <div className="absolute -left-2 top-16 animate-float-slow rounded-2xl bg-white px-4 py-3 text-sm font-semibold shadow-xl" style={{ boxShadow: "0 20px 40px -12px rgba(37,99,255,.45)" }}><BrandIcon code="instagram" size={24} className="mr-2 inline-block align-middle" />Instagram</div>
+              <div className="absolute -right-2 top-40 animate-float rounded-2xl bg-white px-4 py-3 text-sm font-semibold" style={{ boxShadow: "0 20px 40px -12px rgba(37,99,255,.45)" }}><BrandIcon code="telegram" size={24} className="mr-2 inline-block align-middle" />Telegram</div>
+              <div className="absolute bottom-24 left-0 animate-float rounded-2xl bg-white px-4 py-3 text-sm font-semibold" style={{ boxShadow: "0 20px 40px -12px rgba(37,99,255,.45)", animationDelay: "-3s" }}><BrandIcon code="tiktok" size={24} className="mr-2 inline-block align-middle" />TikTok</div>
               <div className="absolute bottom-10 right-4 animate-float-slow rounded-2xl bg-white px-4 py-3 text-sm font-semibold" style={{ boxShadow: "0 20px 40px -12px rgba(37,99,255,.45)", animationDelay: "-2s" }}>⚡ Livraison instantanée</div>
             </div>
           </div>
@@ -90,7 +91,7 @@ export default function Home() {
         <section className="border-y border-brand/10 bg-white/70 py-4 backdrop-blur">
           <div className="flex w-max animate-marquee gap-10 whitespace-nowrap text-lg font-semibold text-slate-500">
             {[...SERVICES, ...SERVICES, ...SERVICES, ...SERVICES].map((s, i) => (
-              <span key={i} className="flex items-center gap-2"><span>{s.emoji}</span>{s.name}</span>
+              <span key={i} className="flex items-center gap-2"><BrandIcon code={s.code} size={26} />{s.name}</span>
             ))}
           </div>
         </section>
@@ -104,7 +105,7 @@ export default function Home() {
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {SERVICES.map((s) => (
               <Tilt key={s.code} className="card text-center">
-                <div className="text-4xl">{s.emoji}</div>
+                <BrandIcon code={s.code} size={56} className="mx-auto drop-shadow-md" />
                 <div className="mt-3 font-bold">{s.name}</div>
                 <div className="mt-1 text-sm text-slate-500">dès <span className="font-bold text-brand">{priceXof(s.code)} FCFA</span></div>
               </Tilt>
@@ -158,7 +159,7 @@ export default function Home() {
           <div className="card mt-8 overflow-hidden !p-0">
             {SERVICES.map((s, i) => (
               <div key={s.code} className={`flex items-center justify-between px-6 py-4 ${i % 2 ? "bg-brand-light/40" : ""}`}>
-                <span className="font-semibold">{s.emoji} {s.name}</span>
+                <span className="flex items-center gap-3 font-semibold"><BrandIcon code={s.code} size={28} />{s.name}</span>
                 <span className="font-extrabold text-brand">{priceXof(s.code)} FCFA</span>
               </div>
             ))}

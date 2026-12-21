@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import BrandIcon from "@/components/BrandIcon";
 import { useMe } from "./DashContext";
 import type { Order } from "./useOrders";
 
@@ -31,7 +32,7 @@ export default function OrderCard({ o, onCancel }: { o: Order; onCancel?: (id: s
   return (
     <div className="card flex flex-wrap items-center justify-between gap-4">
       <div className="flex items-center gap-4">
-        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-light text-2xl">{svc?.emoji ?? "📱"}</div>
+        <BrandIcon code={o.service} size={48} />
         <div>
           <div className="font-bold">{svc?.name ?? o.service} {flag}</div>
           <button onClick={() => copy(o.phone)} className="font-mono text-lg text-brand hover:underline" title="Copier le numéro">

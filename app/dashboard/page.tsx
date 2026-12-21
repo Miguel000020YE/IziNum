@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import BrandIcon from "@/components/BrandIcon";
 import { fcfa, displayName, useMe } from "@/components/dash/DashContext";
 import { useOrders } from "@/components/dash/useOrders";
 import OrderCard from "@/components/dash/OrderCard";
@@ -37,7 +38,7 @@ export default function Home() {
             <p className="text-white/80">{greeting()},</p>
             <h1 className="text-3xl font-extrabold capitalize">{displayName(me)} 👋</h1>
             <p className="mt-1 text-sm text-white/80">
-              {top ? `Votre service préféré : ${top.emoji} ${top.name}` : "Prêt à recevoir votre premier code ?"}
+              {top ? `Votre service préféré : ${top.name}` : "Prêt à recevoir votre premier code ?"}
             </p>
           </div>
           <div className="text-right">
@@ -68,7 +69,7 @@ export default function Home() {
             <Link key={s.code} href={`/dashboard/numeros?service=${s.code}`}
               className="card flex flex-col items-center !p-3 text-center transition hover:-translate-y-1"
               title={`${s.name} — ${s.price} FCFA`}>
-              <span className="text-2xl">{s.emoji}</span>
+              <BrandIcon code={s.code} size={32} />
               <span className="mt-1 w-full truncate text-[11px] font-semibold">{s.name}</span>
               <span className="text-[10px] text-brand">{s.price} F</span>
             </Link>
