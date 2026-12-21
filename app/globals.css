@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  @apply text-ink antialiased;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(56,189,248,.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(37,99,255,.12), transparent 60%),
+    #f7faff;
+  min-height: 100vh;
+}
+
+@layer components {
+  /* Bouton lumineux : dégradé bleu + halo qui rayonne derrière */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-2.5 font-semibold text-white transition duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+    background: linear-gradient(135deg, #3b82ff 0%, #2563ff 55%, #1747d6 100%);
+    box-shadow: 0 10px 30px -6px rgba(37,99,255,.65), 0 0 0 1px rgba(255,255,255,.25) inset;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 44px -4px rgba(37,99,255,.85), 0 0 28px rgba(56,189,248,.55), 0 0 0 1px rgba(255,255,255,.35) inset;
+  }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 30%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+    animation: shine 3.2s ease-in-out infinite; pointer-events: none;
+  }
+  .btn-lg { @apply px-8 py-3.5 text-lg; }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-brand/20 bg-white/80 px-5 py-2.5 font-semibold text-brand backdrop-blur transition duration-300;
+    box-shadow: 0 6px 20px -8px rgba(37,99,255,.35);
+  }
+  .btn-ghost:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -8px rgba(37,99,255,.55), 0 0 20px rgba(56,189,248,.35); }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 outline-none transition;
+  }
+  .input:focus { border-color: #2563ff; box-shadow: 0 0 0 4px rgba(37,99,255,.14), 0 8px 24px -10px rgba(37,99,255,.5); }
+
+  .card {
+    @apply rounded-2xl border border-white bg-white/85 p-5 backdrop-blur;
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 20px 50px -22px rgba(37,99,255,.35), 0 2px 6px rgba(11,27,63,.04);
+  }
+  .glass { @apply rounded-2xl border border-white/70 bg-white/60 backdrop-blur-xl; box-shadow: 0 20px 60px -20px rgba(37,99,255,.35); }
+  .glow-text { background: linear-gradient(135deg, #2563ff, #38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-brand/15 bg-brand-light px-3 py-1 text-sm font-medium text-brand; }
+  .section-title { @apply text-3xl font-extrabold tracking-tight sm:text-4xl; }
+}
+
+/* Scène 3D */
+.scene { perspective: 1400px; }
+.preserve3d { transform-style: preserve-3d; }
+.reveal { animation: rise .8s ease-out both; }
+.delay-1 { animation-delay: .12s; } .delay-2 { animation-delay: .24s; } .delay-3 { animation-delay: .36s; }
+
+/* Grille de fond légère */
+.grid-bg {
+  background-image: linear-gradient(rgba(37,99,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,255,.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
